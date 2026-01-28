@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ProductSearch" default="moveDirectory">
+
+	<property name="src.dir" value="src/main/java"></property>
+	<property name="build.dir" value="build"></property>
+	<property name="classes.dir" value="${build.dir}/classes"></property>
+	<property name="dist.dir" value="dist"></property>
+	<property name="lib.dir" value="lib"></property>
+
+	<path id="classpath">
+		<fileset dir="${lib.dir}">
+			<include name="*.jar" />
+		</fileset>
+	</path>
+
+	<!-- clean -->
+	<target name="clean">
+		<delete dir="${build.dir}" />
+		<delete dir="${dist.dir}" />
+	</target>
+
+	<!-- compile -->
+	<target name="compile" depends="clean">
+		<mkdir dir="${classes.dir}" />
+
+		<javac srcdir="${src.dir}" destdir="${classes.dir}"
+			includeantruntime="false" classpathref="classpath" />
+	</target>
+
+	<!-- jar -->
+	<target name="jar" depends="compile">
+		<mkdir dir="${dist.dir}" />
+
+		<jar destfile="${dist.dir}/product-search-engine.jar"
+			basedir="${classes.dir}">
+			<manifest>
+				<attribute name="Main-Class" value="app.App" />
+				<attribute name="Class-Path"
+					value="lib/commons-csv-1.14.1.jar lib/commons-io-2.20.0.jar lib/commons-codec-1.19.0.jar" />
+			</manifest>
+		</jar>
+	</target>
+
+	<target name="moveDirectory" depends="jar">
+		<mkdir dir="${dist.dir}/lib" />
+		<copy todir="${dist.dir}/lib">
+			<fileset dir="${lib.dir}">
+				<include name="*.jar" />
+			</fileset>
+		</copy>
+	</target>
+
+</project>
