@@ -1,13 +1,11 @@
 pipeline {
 	agent any
 	
-	stages {
-		stage('Checkout') {
-			steps {
-				checkout scm
-			}
-		}
-		
+	tools {
+		maven 'mymaven'
+	}
+	
+	stages {		
 		stage('Build') {
 			steps {
 				sh 'mvn clean install'
